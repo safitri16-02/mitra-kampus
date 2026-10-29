@@ -1,0 +1,6 @@
+{
+  "name": "Portal Kuliah Karyawan Indonesia",
+  "description": "Portal terpadu kuliah karyawan, kelas malam, kelas weekend, transparansi biaya SPP cicilan bulanan, dan pendaftaran daring multi-kampus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
