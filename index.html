@@ -1,21 +1,1164 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MITRA KAMPUS | Pusat Informasi Kuliah Karyawan Indonesia</title>
-    <meta name="description" content="MITRA KAMPUS - Pusat Informasi Kuliah Karyawan terpadu bersama kampus mitra resmi terakreditasi BAN-PT di Indonesia: STEBI AL Jabar Bandung, STIA Menara Siswa, Universitas Rokania, STAI AL Barokah, dan STIE Pemuda." />
-    <meta property="og:title" content="MITRA KAMPUS | Pusat Informasi Kuliah Karyawan Indonesia" />
-    <meta property="og:description" content="MITRA KAMPUS - Pusat Informasi Kuliah Karyawan terpadu bersama kampus mitra resmi terakreditasi BAN-PT di Indonesia: STEBI AL Jabar Bandung, STIA Menara Siswa, Universitas Rokania, STAI AL Barokah, dan STIE Pemuda." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- ======================================================== -->
+  <!-- BAGIAN 0: META TAGS, FONTS, BOOTSTRAP 5 CDN & STYLES    -->
+  <!-- ======================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MITRA KAMPUS | Pusat Informasi Kuliah Karyawan Indonesia</title>
+  <meta name="description" content="Pusat Informasi Kuliah Karyawan bersama STEBI AL Jabar dan STIA Menara Siswa. Jadwal fleksibel, SPP cicilan bulanan, pendaftaran resmi.">
 
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 CSS via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons 1.11.3 via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom Typography & Brand Styles (Generous font size for high readability) -->
+  <style>
+    :root {
+      --primary-navy: #0f2b5c;
+      --primary-navy-dark: #091a38;
+      --primary-navy-light: #1e3a8a;
+      --accent-amber: #f59e0b;
+      --accent-amber-hover: #d97706;
+      --bg-surface: #f8fafc;
+      --text-main: #1e293b;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 1.0625rem; /* ~17px generous readable font size */
+      color: var(--text-main);
+      background-color: #ffffff;
+      line-height: 1.65;
+      padding-top: 0;
+    }
+
+    /* Headings */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .text-navy {
+      color: var(--primary-navy) !important;
+    }
+
+    .bg-navy {
+      background-color: var(--primary-navy) !important;
+    }
+
+    .bg-navy-dark {
+      background-color: var(--primary-navy-dark) !important;
+    }
+
+    .btn-navy {
+      background-color: var(--primary-navy);
+      color: #ffffff;
+      font-weight: 700;
+      border: 1px solid var(--primary-navy);
+      padding: 0.65rem 1.4rem;
+      border-radius: 0.75rem;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .btn-navy:hover, .btn-navy:focus {
+      background-color: var(--primary-navy-light);
+      color: #ffffff;
+      border-color: var(--primary-navy-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 43, 92, 0.25);
+    }
+
+    .btn-amber {
+      background-color: var(--accent-amber);
+      color: #0f172a;
+      font-weight: 800;
+      border: 1px solid var(--accent-amber);
+      padding: 0.65rem 1.4rem;
+      border-radius: 0.75rem;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .btn-amber:hover, .btn-amber:focus {
+      background-color: var(--accent-amber-hover);
+      color: #ffffff;
+      border-color: var(--accent-amber-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Cards */
+    .card-custom {
+      border: 2px solid #e2e8f0;
+      border-radius: 1rem;
+      background: #ffffff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-custom:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+
+    .campus-list-card {
+      overflow: hidden;
+      border: 0;
+      border-radius: 1.75rem;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, .09);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .campus-list-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 48px rgba(15, 23, 42, .14);
+    }
+
+    .campus-list-card-header {
+      min-height: 11rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.75rem;
+      color: #fff;
+    }
+
+    .campus-list-card-header-navy { background: #1b2b70; }
+    .campus-list-card-header-sky { background: #8bc7e2; }
+
+    .campus-list-logo {
+      width: 4.5rem;
+      height: 4.5rem;
+      flex: 0 0 4.5rem;
+      display: grid;
+      place-items: center;
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, .95);
+      color: var(--primary-navy);
+      font-size: 1.6rem;
+    }
+
+    .campus-list-card-header h3 { color: #fff; font-size: 1.2rem; line-height: 1.35; }
+    .campus-list-card-body { padding: 1.75rem; }
+    .campus-list-price { color: #ef4b43; font-size: 1.75rem; font-weight: 800; }
+    .campus-list-info { border-radius: .9rem; padding: .9rem 1rem; font-size: 1.1rem; }
+
+    /* Carousel Customizations */
+    .carousel-control-prev,
+    .carousel-control-next {
+      width: 48px;
+      height: 48px;
+      background-color: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.95;
+      color: var(--primary-navy);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: all 0.2s;
+    }
+
+    .carousel-control-prev { left: -20px; }
+    .carousel-control-next { right: -20px; }
+
+    @media (max-width: 768px) {
+      .carousel-control-prev { left: 5px; }
+      .carousel-control-next { right: 5px; }
+    }
+
+    .carousel-control-prev:hover,
+    .carousel-control-next:hover {
+      background-color: var(--primary-navy);
+      color: #ffffff;
+      border-color: var(--primary-navy);
+    }
+
+    .carousel-indicators [data-bs-target] {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #94a3b8;
+      border: none;
+      margin: 0 4px;
+      transition: all 0.3s;
+    }
+
+    .carousel-indicators .active {
+      width: 30px;
+      border-radius: 6px;
+      background-color: var(--primary-navy);
+    }
+
+    /* Quick Filter Chips */
+    .filter-chip {
+      padding: 0.4rem 0.9rem;
+      border-radius: 0.6rem;
+      border: 1px solid #cbd5e1;
+      background-color: #f1f5f9;
+      color: #334155;
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s;
+    }
+
+    .filter-chip:hover, .filter-chip.active {
+      background-color: var(--primary-navy);
+      color: #ffffff;
+      border-color: var(--primary-navy);
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-wa-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1040;
+      background-color: #16a34a;
+      color: #ffffff;
+      padding: 0.75rem 1.35rem;
+      border-radius: 50px;
+      box-shadow: 0 8px 24px rgba(22, 163, 74, 0.4);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .floating-wa-btn:hover {
+      background-color: #15803d;
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+
+    .hero-section {
+      background:
+        radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.12), transparent 25rem),
+        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-photo-wrap::before,
+    .hero-photo-wrap::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      background: var(--accent-amber);
+    }
+
+    .hero-photo-wrap::before {
+      top: 2rem;
+      left: -1rem;
+      width: 7rem;
+      height: 7rem;
+      border-radius: 1.5rem;
+    }
+
+    .hero-photo-wrap::after {
+      right: -0.5rem;
+      bottom: 2rem;
+      width: 8rem;
+      height: 8rem;
+      border-radius: 50%;
+      background: #dbeafe;
+    }
+
+    .hero-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.2 / 1;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .campus-search-banner {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(2.5rem, 6vw, 5rem) 1rem;
+      color: #fff;
+      background-color: #1b2e70;
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, .09) 1px, transparent 1.5px),
+        linear-gradient(120deg, #172554, #1e3478);
+      background-size: 24px 24px, auto;
+    }
+
+    .campus-search-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .campus-search-title {
+      color: #fff;
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+    }
+
+    .campus-search-title span {
+      color: #facc15;
+    }
+
+    .campus-search-form {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      width: min(100%, 57rem);
+      margin: 0 auto;
+      padding: .45rem;
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    .campus-search-form .form-control {
+      min-width: 0;
+      border: 0;
+      box-shadow: none;
+      font-size: clamp(1rem, 1.3vw, 1.25rem);
+    }
+
+    .campus-search-icon {
+      flex: 0 0 auto;
+      margin-left: .8rem;
+      color: #172554;
+      font-size: 1.4rem;
+    }
+
+    .campus-search-button {
+      flex: 0 0 auto;
+      min-width: 9rem;
+      padding: .8rem 1.75rem;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: #facc15;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .campus-search-button:hover,
+    .campus-search-button:focus-visible {
+      color: #fff;
+      background: #eab308;
+    }
+
+    .hero-title {
+      color: var(--primary-navy);
+      font-size: clamp(3.2rem, 7vw, 6.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+
+    section[id] {
+      scroll-margin-top: 6rem;
+    }
+
+    @media (max-width: 575.98px) {
+      .hero-title {
+        font-size: clamp(2.9rem, 15vw, 4.5rem);
+      }
+
+      .hero-photo {
+        aspect-ratio: 1.15 / 1;
+      }
+
+      .campus-search-form {
+        gap: .35rem;
+        padding: .3rem;
+      }
+
+      .campus-search-icon {
+        margin-left: .5rem;
+        font-size: 1.1rem;
+      }
+
+      .campus-search-button {
+        min-width: auto;
+        padding: .7rem 1rem;
+        font-size: 1rem;
+      }
+
+      .floating-wa-btn {
+        right: 12px;
+        bottom: 12px;
+        padding: 0.7rem 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================== -->
+  <!-- BAGIAN 1: NAVBAR (HEADER & NAVIGASI BRAND "MITRA KAMPUS")-->
+  <!-- ======================================================== -->
+  <nav class="navbar navbar-expand-xl navbar-light bg-white border-bottom sticky-top shadow-sm py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <div class="bg-navy text-white rounded-3 d-flex align-items-center justify-center p-2" style="width: 40px; height: 40px;">
+          <i class="bi bi-mortarboard-fill fs-5"></i>
+        </div>
+        <div>
+          <span class="d-block fw-black text-navy fs-5 lh-1 tracking-tight" style="letter-spacing: -0.03em;">MITRA KAMPUS</span>
+          <small class="text-muted fw-bold text-uppercase d-block" style="font-size: 0.65rem; letter-spacing: 0.05em;">Pusat Informasi Kuliah Karyawan</small>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigasi">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-bold">
+          <li class="nav-item">
+            <a class="nav-link px-3 active text-navy" href="./index.html#beranda">Beranda</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3 text-secondary" href="./tentang.html">Tentang</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3 text-secondary" href="./kampus.html">Kampus Mitra</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3 text-secondary" href="./jurusan.html">Jurusan</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3 text-secondary" href="./faq.html">FAQ</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <a href="https://wa.me/6281298761234?text=Halo%20Admin%20Mitra%20Kampus,%20saya%20ingin%20konsultasi%20kuliah%20karyawan" target="_blank" rel="noreferrer" class="btn btn-outline-secondary btn-sm fw-bold px-3 py-2 rounded-3">
+            <i class="bi bi-whatsapp text-success me-1"></i> Tanya Konselor
+          </a>
+          <button type="button" class="btn btn-navy btn-sm px-3 py-2 rounded-3" data-bs-toggle="modal" data-bs-target="#modalKonsultasi">
+            <i class="bi bi-pencil-square me-1"></i> Form Admisi
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================================================== -->
+  <!-- BAGIAN 2: HERO SECTION & QUICK FILTER JURUSAN             -->
+  <!-- ======================================================== -->
+  <section id="beranda" class="hero-section py-5 border-bottom position-relative">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-5">
+        <!-- Hero Text -->
+        <div class="col-lg-6">
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-white text-navy fw-bold mb-4 border shadow-sm" style="font-size: 0.9rem;">
+            <i class="bi bi-patch-check-fill text-primary"></i>
+            <span>Pusat Informasi Kuliah Karyawan</span>
+          </div>
+
+          <h1 class="hero-title fw-bold mb-4">
+            Kuliah<br>Karyawan
+            <span class="d-block mt-3 fs-2 fs-lg-1 fw-semibold text-secondary lh-sm" style="letter-spacing: -0.03em;">
+              Raih masa depan tanpa meninggalkan pekerjaan
+            </span>
+          </h1>
+
+          <p class="lead text-secondary mb-4" style="max-width: 42rem;">
+            Temukan kampus mitra resmi, pilihan jurusan, dan jadwal kuliah fleksibel yang sesuai dengan kesibukan Anda.
+          </p>
+
+          <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+            <button type="button" class="btn btn-navy btn-lg shadow-sm" data-bs-toggle="modal" data-bs-target="#modalKonsultasi">
+              <i class="bi bi-pencil-square me-1"></i> Daftar Sekarang
+            </button>
+            <a href="#jadwal-kuliah" class="btn btn-outline-dark btn-lg">
+              <i class="bi bi-clock me-1"></i> Lihat Jadwal Kuliah
+            </a>
+            <a href="#kampus-mitra" class="btn btn-link text-decoration-none text-navy fw-bold">
+              Jelajahi Kampus Mitra &rarr;
+            </a>
+          </div>
+
+          <div class="d-flex align-items-center gap-2 text-secondary small fw-semibold">
+            <i class="bi bi-clock text-primary fs-5"></i>
+            <span>Jadwal malam, akhir pekan, dan blended learning</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="hero-photo-wrap mx-auto" style="max-width: 40rem;">
+            <div class="overflow-hidden rounded-5 border border-4 border-white shadow-lg position-relative">
+              <img
+                class="hero-photo"
+                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=85"
+                alt="Mahasiswa belajar bersama di kampus"
+                fetchpriority="high"
+              >
+              <div class="position-absolute bottom-0 start-0 end-0 p-4 p-md-5 text-white" style="background: linear-gradient(transparent, rgba(9, 26, 56, .8));">
+                <span class="small text-uppercase fw-bold text-white-50">Langkah baru dimulai</span>
+                <h2 class="h3 fw-bold text-white mb-0">Kuliah sambil tetap bekerja</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="campus-search-banner rounded-4 shadow-lg mt-5">
+        <div class="campus-search-content text-center">
+          <h2 class="campus-search-title fw-bold mb-4">Kuliah sambil kerja? <span>Yuk cari kampusnya!</span></h2>
+          <form id="heroQuickSearchForm" class="campus-search-form" onsubmit="handleHeroQuickSearch(event)">
+            <label for="heroCampusSearchInput" class="visually-hidden">Cari nama, singkatan, kota, atau program studi</label>
+            <i class="bi bi-building campus-search-icon" aria-hidden="true"></i>
+            <input id="heroCampusSearchInput" class="form-control" type="search" placeholder="Ketik nama, singkatan, kota, atau prodi" autocomplete="off">
+            <button type="submit" class="campus-search-button">Mulai</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- BAGIAN 3: PROFIL KAMPUS MITRA -->
+  <!-- ======================================================== -->
+  <section id="kampus-mitra" class="py-5 border-bottom">
+    <div class="container py-lg-3">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+        <div>
+          <span class="badge bg-primary bg-opacity-10 text-navy fw-bold text-uppercase px-3 py-1 mb-2">
+            PUSAT INFORMASI · KAMPUS MITRA RESMI
+          </span>
+          <h2 class="display-6 fw-bold mb-1">Profil Kampus Mitra Kuliah Karyawan</h2>
+          <p class="text-secondary mb-0" style="max-width: 650px;">
+            Pilih kampus untuk melihat informasi program studi, jadwal, dan biaya kuliah.
+          </p>
+        </div>
+      </div>
+
+      <button id="btnCampusBackToList" class="btn btn-outline-secondary mb-3 d-none" type="button" onclick="showCampusList()">
+        <i class="bi bi-arrow-left me-1"></i> Kembali ke daftar kampus
+      </button>
+
+      <div id="campusSlideshowView" class="position-relative d-none">
+        <div id="carouselKampusMitra" class="carousel slide" data-bs-interval="false">
+          <div class="carousel-inner">
+
+            <!-- SLIDE 1: STEBI AL Jabar Bandung -->
+            <div class="carousel-item active">
+              <div class="card card-custom p-4 p-lg-5 shadow-sm">
+                <div class="row g-4 align-items-center">
+                  <div class="col-lg-6">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <span class="badge bg-warning text-dark fw-bold">Akreditasi Baik Sekali</span>
+                      <span class="badge bg-secondary text-white fw-semibold">Bandung, Jawa Barat</span>
+                    </div>
+                    <h3 class="display-7 fw-extrabold text-navy mb-2">STEBI AL Jabar Bandung</h3>
+                    <p class="text-secondary mb-3">
+                      Sekolah Tinggi Ekonomi dan Bisnis Islam (STEBI) AL Jabar Bandung menyelenggarakan perkuliahan fleksibel bagi karyawan dan profesional dengan fokus integrasi ekonomi syariah modern dan teknologi perbankan.
+                    </p>
+
+                    <h6 class="fw-bold text-dark text-uppercase small mb-2"><i class="bi bi-star-fill text-warning me-1"></i> Keunggulan Utama:</h6>
+                    <ul class="list-unstyled small text-secondary mb-3">
+                      <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Kurikulum aplikatif perbankan syariah & fintech terapan</li>
+                      <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Jadwal perkuliahan malam daring & kelas akhir pekan</li>
+                      <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Cicilan SPP ringan mulai <strong>Rp 450.000 /bulan</strong> (0% bunga)</li>
+                    </ul>
+
+                    <div class="d-flex flex-wrap gap-2 pt-2 border-top">
+                      <button type="button" class="btn btn-navy" onclick="openRegistrationForm('stebi-al-jabar')">
+                        <i class="bi bi-pencil-square me-1"></i> Daftar melalui Mitra Kampus
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="bg-light p-4 rounded-3 border">
+                      <h5 class="fw-bold text-dark mb-3">Daftar Program Studi Karyawan:</h5>
+                      <div class="list-group mb-3">
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                          <div>
+                            <strong>S1 Perbankan Syariah</strong>
+                            <small class="d-block text-muted">Jadwal: Kelas Malam / Weekend</small>
+                          </div>
+                          <span class="badge bg-primary rounded-pill">Akreditasi Baik Sekali</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                          <div>
+                            <strong>S1 Ekonomi Syariah</strong>
+                            <small class="d-block text-muted">Jadwal: Online & Hybrid</small>
+                          </div>
+                          <span class="badge bg-primary rounded-pill">Akreditasi Baik Sekali</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                          <div>
+                            <strong>S1 Manajemen Bisnis Syariah</strong>
+                            <small class="d-block text-muted">Jadwal: Fleksibel Shift</small>
+                          </div>
+                          <span class="badge bg-primary rounded-pill">Akreditasi Baik</span>
+                        </div>
+                      </div>
+                      <div class="d-grid">
+                        <button type="button" class="btn btn-outline-primary btn-sm fw-bold" onclick="openRegistrationForm('stebi-al-jabar')">
+                          Daftar melalui Mitra Kampus &rarr;
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 2: STIA Menara Siswa -->
+            <div class="carousel-item">
+              <div class="card card-custom p-4 p-lg-5 shadow-sm">
+                <div class="row g-4 align-items-center">
+                  <div class="col-lg-6">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <span class="badge bg-primary text-white fw-bold">Akreditasi B (BAN-PT)</span>
+                      <span class="badge bg-secondary text-white fw-semibold">Bogor / Depok, Jawa Barat</span>
+                    </div>
+                    <h3 class="display-7 fw-extrabold text-navy mb-2">STIA Menara Siswa</h3>
+                    <p class="text-secondary mb-3">
+                      Sekolah Tinggi Ilmu Administrasi (STIA) Menara Siswa berfokus mencetak aparatur negara profesional, birokrat handal, serta eksekutif administrasi bisnis korporat yang mampu beradaptasi dengan dinamika industri.
+                    </p>
+
+                    <h6 class="fw-bold text-dark text-uppercase small mb-2"><i class="bi bi-star-fill text-warning me-1"></i> Keunggulan Utama:</h6>
+                    <ul class="list-unstyled small text-secondary mb-3">
+                      <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Dosen praktisi birokrasi pemerintahan & konsultan manajemen bisnis</li>
+                      <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Format Blended Learning LMS + Tatap Muka Akhir Pekan</li>
+                      <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Cicilan bulanan mulai <strong>Rp 480.000 /bulan</strong> tanpa uang gedung</li>
+                    </ul>
+
+                    <div class="d-flex flex-wrap gap-2 pt-2 border-top">
+                      <button type="button" class="btn btn-navy" onclick="openRegistrationForm('stia-menara-siswa')">
+                        <i class="bi bi-pencil-square me-1"></i> Daftar melalui Mitra Kampus
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="bg-light p-4 rounded-3 border">
+                      <h5 class="fw-bold text-dark mb-3">Daftar Program Studi Karyawan:</h5>
+                      <div class="list-group mb-3">
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                          <div>
+                            <strong>S1 Ilmu Administrasi Negara (Publik)</strong>
+                            <small class="d-block text-muted">Jadwal: Malam & Weekend</small>
+                          </div>
+                          <span class="badge bg-primary rounded-pill">Akreditasi B</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                          <div>
+                            <strong>S1 Ilmu Administrasi Niaga (Bisnis)</strong>
+                            <small class="d-block text-muted">Jadwal: Weekend / LMS 24 Jam</small>
+                          </div>
+                          <span class="badge bg-primary rounded-pill">Akreditasi B</span>
+                        </div>
+                      </div>
+                      <div class="d-grid">
+                        <button type="button" class="btn btn-outline-primary btn-sm fw-bold" onclick="openRegistrationForm('stia-menara-siswa')">
+                          Daftar melalui Mitra Kampus &rarr;
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Carousel Controls -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselKampusMitra" data-bs-slide="prev" aria-label="Kampus sebelumnya">
+            <i class="bi bi-chevron-left fs-5"></i>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselKampusMitra" data-bs-slide="next" aria-label="Kampus berikutnya">
+            <i class="bi bi-chevron-right fs-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="campusGridView" class="row g-4">
+        <div class="col-md-6 col-xl-3">
+          <article class="campus-list-card h-100">
+            <div class="campus-list-card-header campus-list-card-header-navy">
+              <div class="campus-list-logo" aria-hidden="true"><i class="bi bi-bank2"></i></div>
+              <div>
+                <h3 class="mb-1">STEBI AL Jabar Bandung</h3>
+                <p class="mb-0"><i class="bi bi-geo-alt-fill me-1"></i>Bandung, Jawa Barat</p>
+              </div>
+            </div>
+            <div class="campus-list-card-body">
+              <p class="fw-bold mb-4">3 Prodi Tersedia</p>
+              <p class="text-secondary mb-2">Biaya kuliah dicicil mulai dari:</p>
+              <p class="mb-4"><span class="campus-list-price">Rp 450.000</span> <span class="fw-semibold">/bulan</span></p>
+              <button class="btn btn-navy campus-list-info w-100" type="button" onclick="showCampusDetail(0)">Info Selanjutnya</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+          <article class="campus-list-card h-100">
+            <div class="campus-list-card-header campus-list-card-header-sky">
+              <div class="campus-list-logo" aria-hidden="true"><i class="bi bi-building"></i></div>
+              <div>
+                <h3 class="mb-1">STIA Menara Siswa</h3>
+                <p class="mb-0"><i class="bi bi-geo-alt-fill me-1"></i>Bogor / Depok, Jawa Barat</p>
+              </div>
+            </div>
+            <div class="campus-list-card-body">
+              <p class="fw-bold mb-4">2 Prodi Tersedia</p>
+              <p class="text-secondary mb-2">Biaya kuliah dicicil mulai dari:</p>
+              <p class="mb-4"><span class="campus-list-price">Rp 480.000</span> <span class="fw-semibold">/bulan</span></p>
+              <button class="btn btn-navy campus-list-info w-100" type="button" onclick="showCampusDetail(1)">Info Selanjutnya</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- BAGIAN 6: KISAH SUKSES ALUMNI KARYAWAN (SLIDESHOW)       -->
+  <!-- ======================================================== -->
+  <section id="alumni" class="py-5 bg-light border-bottom">
+    <div class="container py-lg-3">
+      <div class="text-center max-w-2xl mx-auto mb-5">
+        <span class="badge bg-primary bg-opacity-10 text-navy fw-bold text-uppercase px-3 py-1 mb-2">
+          BUKTI NYATA · ALUMNI KARYAWAN
+        </span>
+        <h2 class="display-6 fw-bold mb-2">Kisah Sukses Lulus Sambil Bekerja</h2>
+        <p class="text-secondary mb-0">
+          Ribuan alumni membuktikan bahwa kuliah sambil berkarir dapat ditempuh dengan sukses hingga wisuda tanpa mengorbankan tanggung jawab pekerjaan.
+        </p>
+      </div>
+
+      <div id="carouselAlumni" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+          <!-- Alumni 1 -->
+          <div class="carousel-item active">
+            <div class="card card-custom p-4 p-lg-5 shadow-sm mx-auto" style="max-width: 850px;">
+              <div class="row align-items-center g-4">
+                <div class="col-md-4 text-center">
+                  <div class="rounded-circle bg-navy text-white d-inline-flex align-items-center justify-content-center mb-2" style="width: 80px; height: 80px; font-size: 2rem; font-weight: 800;">
+                    RD
+                  </div>
+                  <h5 class="fw-bold text-dark mb-0">Rahmat Dani, S.E.</h5>
+                  <small class="text-muted d-block">Alumni STEBI AL Jabar Bandung</small>
+                  <span class="badge bg-success mt-1">Branch Manager BSI</span>
+                </div>
+                <div class="col-md-8">
+                  <p class="fs-5 text-secondary fst-italic mb-3">
+                    "Awalnya ragu apakah bisa membagi waktu antara shift perbankan dan kuliah. Berkat kelas malam dan rekaman LMS yang rapi di STEBI AL Jabar, saya berhasil lulus tepat waktu dan langsung dipromosikan menjadi Kepala Cabang Pembantu."
+                  </p>
+                  <div class="d-flex align-items-center gap-1 text-warning small">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                    <span class="text-muted ms-2">Lulusan Tahun 2023 · IPK 3.82</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alumni 2 -->
+          <div class="carousel-item">
+            <div class="card card-custom p-4 p-lg-5 shadow-sm mx-auto" style="max-width: 850px;">
+              <div class="row align-items-center g-4">
+                <div class="col-md-4 text-center">
+                  <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-2" style="width: 80px; height: 80px; font-size: 2rem; font-weight: 800;">
+                    NW
+                  </div>
+                  <h5 class="fw-bold text-dark mb-0">Nurul Wahyuni, S.A.P.</h5>
+                  <small class="text-muted d-block">Alumni STIA Menara Siswa</small>
+                  <span class="badge bg-primary mt-1">Staf Ahli Bappeda Jabar</span>
+                </div>
+                <div class="col-md-8">
+                  <p class="fs-5 text-secondary fst-italic mb-3">
+                    "Ijazah S1 Administrasi Publik dari STIA Menara Siswa resmi terdaftar di PDDikti, sehingga berkas penyetaraan ijazah dan penyesuaian golongan ASN saya langsung disetujui tanpa kendala apapun."
+                  </p>
+                  <div class="d-flex align-items-center gap-1 text-warning small">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                    <span class="text-muted ms-2">Lulusan Tahun 2022 · Jalur Transfer D3</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselAlumni" data-bs-slide="prev" aria-label="Alumni sebelumnya">
+          <i class="bi bi-chevron-left fs-5"></i>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselAlumni" data-bs-slide="next" aria-label="Alumni berikutnya">
+          <i class="bi bi-chevron-right fs-5"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- BAGIAN 7: TANYA JAWAB (FAQ ACCORDION BOOTSTRAP 5)        -->
+  <!-- ======================================================== -->
+  <section id="faq" class="py-5 border-bottom">
+    <div class="container py-lg-3" style="max-width: 900px;">
+      <div class="text-center mb-5">
+        <span class="badge bg-primary bg-opacity-10 text-navy fw-bold text-uppercase px-3 py-1 mb-2">
+          FAQ · INFORMASI PENTING
+        </span>
+        <h2 class="display-6 fw-bold mb-2">Pertanyaan Sering Diajukan</h2>
+        <p class="text-secondary mb-0">
+          Temukan jawaban seputar status akreditasi, fleksibilitas perkuliahan, dan cicilan SPP bulanan.
+        </p>
+      </div>
+
+      <div class="accordion accordion-flush card card-custom p-3 shadow-sm" id="accordionFaq">
+
+        <!-- FAQ Item 1 -->
+        <div class="accordion-item border-bottom py-2">
+          <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button collapsed fw-bold fs-6 text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+              Apakah ijazah kuliah karyawan sah dan setara dengan kuliah reguler?
+            </button>
+          </h2>
+          <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionFaq">
+            <div class="accordion-body text-secondary small" style="font-size: 1rem; line-height: 1.7;">
+              <strong>Ya, 100% sah dan diakui negara.</strong> STEBI AL Jabar dan STIA Menara Siswa merupakan kampus mitra dengan status akreditasi resmi. Status kelulusan dan ijazah terdaftar di PDDikti Kemendikbudristek tanpa tulisan atau pembedaan "kelas karyawan", sehingga sah untuk melamar CPNS, BUMN, TNI/Polri, maupun kenaikan pangkat struktural.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="accordion-item border-bottom py-2">
+          <h2 class="accordion-header" id="headingTwo">
+            <button class="accordion-button collapsed fw-bold fs-6 text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+              Bagaimana jika sewaktu-waktu ada jadwal lembur kantor atau dinas luar kota?
+            </button>
+          </h2>
+          <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionFaq">
+            <div class="accordion-body text-secondary small" style="font-size: 1rem; line-height: 1.7;">
+              Sistem pembelajaran kuliah karyawan dirancang khusus ramah pekerja. Jika Anda berhalangan hadir saat sesi kelas live karena lembur atau dinas, Anda dapat mengakses <strong>rekaman video kuliah di LMS 24 jam</strong> dan mengerjakan tugas mingguan sebagai pengganti absensi kehadiran.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="accordion-item border-bottom py-2">
+          <h2 class="accordion-header" id="headingThree">
+            <button class="accordion-button collapsed fw-bold fs-6 text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+              Apakah SPP benar-benar bisa dicicil setiap bulan tanpa bunga?
+            </button>
+          </h2>
+          <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionFaq">
+            <div class="accordion-body text-secondary small" style="font-size: 1rem; line-height: 1.7;">
+              <strong>Benar.</strong> Biaya perkuliahan di kampus mitra menggunakan sistem cicilan bulanan murni (0% bunga). Cicilan berkisar antara <strong>Rp 450.000 s/d Rp 480.000 per bulan</strong> tanpa beban uang pangkal/gedung yang memberatkan di awal, sehingga tidak mengganggu arus kas keuangan rumah tangga Anda.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="accordion-item border-bottom py-2">
+          <h2 class="accordion-header" id="headingFour">
+            <button class="accordion-button collapsed fw-bold fs-6 text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+              Apakah menerima mahasiswa pindahan atau konversi nilai dari D3 ke S1?
+            </button>
+          </h2>
+          <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#accordionFaq">
+            <div class="accordion-body text-secondary small" style="font-size: 1rem; line-height: 1.7;">
+              <strong>Ya, menerima transfer D3 ke S1 serta mahasiswa pindahan antar kampus.</strong> Transkrip nilai lama Anda akan dikonversi oleh bagian akademik kampus mitra, sehingga Anda hanya perlu menyelesaikan sisa SKS yang belum ditempuh untuk mempercepat masa studi menuju kelulusan sarjana (S1).
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- BAGIAN 8: BANNER KONSELOR & FOOTER LENGKAP               -->
+  <!-- ======================================================== -->
+  <section class="py-5 bg-navy text-white">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge bg-warning text-dark fw-bold mb-2">BIMBINGAN ADMISI GRATIS</span>
+          <h3 class="display-7 fw-bold mb-2">Butuh Bantuan Memilih Kampus yang Tepat?</h3>
+          <p class="text-light text-opacity-75 mb-0" style="font-size: 1.05rem;">
+            Konselor Mitra Kampus siap mendampingi konsultasi pemilihan jurusan, pencocokan jadwal shift kerja, dan estimasi rincian cicilan SPP setiap hari kerja.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a href="https://wa.me/6281298761234?text=Halo%20Admin%20Mitra%20Kampus,%20saya%20ingin%20konsultasi%20pemilihan%20kampus" target="_blank" rel="noreferrer" class="btn btn-amber btn-lg shadow-sm">
+            <i class="bi bi-whatsapp me-1"></i> Konsultasi WhatsApp Sekarang
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-5 bg-navy-dark text-white border-top border-light border-opacity-10">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <!-- Col 1: Brand -->
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div class="bg-warning text-dark rounded-3 d-flex align-items-center justify-center p-2" style="width: 36px; height: 36px;">
+              <i class="bi bi-mortarboard-fill fs-5"></i>
+            </div>
+            <span class="h5 fw-bold text-white mb-0">MITRA KAMPUS</span>
+          </div>
+          <p class="text-light text-opacity-75 small leading-relaxed mb-3">
+            Portal pusat informasi kuliah karyawan, kelas malam, kelas akhir pekan, dan blended learning bersama jaringan perguruan tinggi mitra resmi terakreditasi BAN-PT di Indonesia.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="#" class="btn btn-outline-light btn-sm rounded-circle p-2" style="width: 36px; height: 36px;" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="btn btn-outline-light btn-sm rounded-circle p-2" style="width: 36px; height: 36px;" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="btn btn-outline-light btn-sm rounded-circle p-2" style="width: 36px; height: 36px;" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: Kampus Mitra Resmi -->
+        <div class="col-lg-3 col-6">
+          <h6 class="text-warning text-uppercase fw-bold small mb-3">2 Kampus Mitra Resmi</h6>
+          <ul class="list-unstyled small text-light text-opacity-75 mb-0 space-y-2">
+            <li class="mb-2"><a href="./index.html?register=stebi-al-jabar#modalKonsultasi" class="text-light text-opacity-75 text-decoration-none hover-white">Daftar di STEBI AL Jabar Bandung</a></li>
+            <li class="mb-2"><a href="./index.html?register=stia-menara-siswa#modalKonsultasi" class="text-light text-opacity-75 text-decoration-none hover-white">Daftar di STIA Menara Siswa</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Layanan Kuliah -->
+        <div class="col-lg-2 col-6">
+          <h6 class="text-warning text-uppercase fw-bold small mb-3">Layanan Kuliah</h6>
+          <ul class="list-unstyled small text-light text-opacity-75 mb-0">
+            <li class="mb-2"><a href="#katalog-jurusan" class="text-light text-opacity-75 text-decoration-none">Program S1 Sarjana</a></li>
+            <li class="mb-2"><a href="#jadwal-kuliah" class="text-light text-opacity-75 text-decoration-none">Kelas Malam Online</a></li>
+            <li class="mb-2"><a href="#jadwal-kuliah" class="text-light text-opacity-75 text-decoration-none">Kelas Akhir Pekan</a></li>
+            <li class="mb-2"><a href="#jadwal-kuliah" class="text-light text-opacity-75 text-decoration-none">Blended LMS 24 Jam</a></li>
+            <li class="mb-2"><a href="#faq" class="text-light text-opacity-75 text-decoration-none">Konversi Nilai D3</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Kontak & Bantuan -->
+        <div class="col-lg-3">
+          <h6 class="text-warning text-uppercase fw-bold small mb-3">Pusat Bantuan Admisi</h6>
+          <p class="small text-light text-opacity-75 mb-2">
+            <i class="bi bi-clock me-1 text-warning"></i> Layanan Konsultasi: Senin - Sabtu 08.00 - 20.00 WIB
+          </p>
+          <p class="small text-light text-opacity-75 mb-2">
+            <i class="bi bi-whatsapp me-1 text-success"></i> WhatsApp: +62 812-9876-1234
+          </p>
+          <p class="small text-light text-opacity-75 mb-0">
+            <i class="bi bi-envelope me-1 text-info"></i> Email: admisi@mitrakampus.ac.id
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-4 border-top border-light border-opacity-10 text-center text-light text-opacity-50 small">
+        <p class="mb-0">&copy; 2026 MITRA KAMPUS · Pusat Informasi Kuliah Karyawan Indonesia. Seluruh hak cipta dilindungi undang-undang.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- BAGIAN 9: TOMBOL FLOATING WHATSAPP                       -->
+  <!-- ======================================================== -->
+  <a href="https://wa.me/6281298761234?text=Halo%20Admin%20Mitra%20Kampus,%20mohon%20info%20pilihan%20kampus%20dan%20cicilan%20SPP" target="_blank" rel="noreferrer" class="floating-wa-btn" aria-label="Konsultasi WhatsApp">
+    <i class="bi bi-whatsapp fs-5"></i>
+    <span>Tanya Konselor</span>
+  </a>
+
+  <!-- ======================================================== -->
+  <!-- BAGIAN 10: MODAL KONSULTASI & FORM ADMISI                -->
+  <!-- ======================================================== -->
+  <div class="modal fade" id="modalKonsultasi" tabindex="-1" aria-labelledby="modalKonsultasiLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header bg-navy text-white rounded-top-4 p-4">
+          <div>
+            <h5 class="modal-title fw-bold" id="modalKonsultasiLabel">Formulir Pendaftaran Kampus Mitra</h5>
+            <small class="text-light text-opacity-75">Isi data Anda, lalu lanjutkan pengiriman permohonan melalui WhatsApp</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="formPendaftaranOnline" onsubmit="handleFormSubmit(event)">
+            <div class="mb-3">
+              <label for="namaLengkap" class="form-label small fw-bold text-muted">NAMA LENGKAP</label>
+              <input type="text" class="form-control" id="namaLengkap" placeholder="Masukkan nama lengkap Anda" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="nomorWhatsapp" class="form-label small fw-bold text-muted">NOMOR WHATSAPP (AKTIF)</label>
+              <input type="tel" class="form-control" id="nomorWhatsapp" placeholder="Contoh: 0812xxxxxxxx" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="pilihanKampusModal" class="form-label small fw-bold text-muted">KAMPUS MITRA YANG DIMINATI</label>
+              <select class="form-select" id="pilihanKampusModal" required>
+                <option value="">Pilih Kampus Mitra</option>
+                <option value="stebi-al-jabar">STEBI AL Jabar Bandung</option>
+                <option value="stia-menara-siswa">STIA Menara Siswa (Bogor/Depok)</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="pilihanWaktuModal" class="form-label small fw-bold text-muted">WAKTU KULIAH YANG DIHARAPKAN</label>
+              <select class="form-select" id="pilihanWaktuModal" required>
+                <option value="malam">Kelas Malam (18.30 WIB)</option>
+                <option value="weekend">Kelas Weekend (Sabtu)</option>
+                <option value="blended">Blended LMS 24 Jam</option>
+              </select>
+            </div>
+
+            <div class="p-3 bg-light rounded-3 border small text-muted mb-3">
+              Setelah menekan tombol kirim, WhatsApp akan terbuka untuk mengirim permohonan kepada tim Mitra Kampus.
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-navy py-2.5 fw-bold">Kirim Formulir Pendaftaran</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- BAGIAN 11: JAVASCRIPT LOGIC (STANDALONE VANILLA JS)      -->
+  <!-- ======================================================== -->
+  <!-- Bootstrap 5.3.3 JS Bundle (Termasuk Popper) via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <script>
+    function showCampusList() {
+      document.getElementById('campusSlideshowView').classList.add('d-none');
+      document.getElementById('campusGridView').classList.remove('d-none');
+      document.getElementById('btnCampusBackToList').classList.add('d-none');
+    }
+
+    function showCampusDetail(slideIndex) {
+      document.getElementById('campusGridView').classList.add('d-none');
+      document.getElementById('campusSlideshowView').classList.remove('d-none');
+      document.getElementById('btnCampusBackToList').classList.remove('d-none');
+      const carousel = bootstrap.Carousel.getOrCreateInstance(
+        document.getElementById('carouselKampusMitra'),
+        { interval: false }
+      );
+      carousel.to(slideIndex);
+    }
+
+    // --- 3. Toggle Mode Katalog Jurusan (Slideshow vs Grid) ---
+    function toggleProgramView(mode) {
+      const slideshowEl = document.getElementById('programSlideshowView');
+      const gridEl = document.getElementById('programGridView');
+      const btnSlide = document.getElementById('btnProgramViewSlideshow');
+      const btnGrid = document.getElementById('btnProgramViewGrid');
+
+      if (mode === 'grid') {
+        slideshowEl.classList.add('d-none');
+        gridEl.classList.remove('d-none');
+        btnGrid.className = 'btn btn-navy btn-sm';
+        btnSlide.className = 'btn btn-outline-secondary btn-sm';
+      } else {
+        gridEl.classList.add('d-none');
+        slideshowEl.classList.remove('d-none');
+        btnSlide.className = 'btn btn-navy btn-sm';
+        btnGrid.className = 'btn btn-outline-secondary btn-sm';
+      }
+    }
+
+    // --- 4. Go to specific Program Slide ---
+    function goToProgramSlide(slideIndex) {
+      toggleProgramView('slideshow');
+      const carouselEl = document.getElementById('carouselKatalogJurusan');
+      const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl);
+      carousel.to(slideIndex);
+    }
+
+    // --- 5. Toggle Mode Jadwal Kuliah (Slideshow vs Grid) ---
+    function toggleScheduleView(mode) {
+      const slideshowEl = document.getElementById('scheduleSlideshowView');
+      const gridEl = document.getElementById('scheduleGridView');
+      const btnSlide = document.getElementById('btnScheduleViewSlideshow');
+      const btnGrid = document.getElementById('btnScheduleViewGrid');
+
+      if (mode === 'grid') {
+        slideshowEl.classList.add('d-none');
+        gridEl.classList.remove('d-none');
+        btnGrid.className = 'btn btn-navy btn-sm';
+        btnSlide.className = 'btn btn-outline-secondary btn-sm';
+      } else {
+        gridEl.classList.add('d-none');
+        slideshowEl.classList.remove('d-none');
+        btnSlide.className = 'btn btn-navy btn-sm';
+        btnGrid.className = 'btn btn-outline-secondary btn-sm';
+      }
+    }
+
+    function handleHeroQuickSearch(event) {
+      event.preventDefault();
+      const keyword = document.getElementById('heroCampusSearchInput').value.trim();
+      const query = new URLSearchParams();
+      if (keyword) query.set('q', keyword);
+      window.location.href = 'kampus.html' + (query.toString() ? '?' + query.toString() : '');
+    }
+
+    function openRegistrationForm(campusValue) {
+      const campusSelect = document.getElementById('pilihanKampusModal');
+      if (campusValue) {
+        const campusOption = Array.from(campusSelect.options).find(function (option) {
+          return option.value === campusValue;
+        });
+        if (!campusOption) throw new Error('Pilihan kampus tidak ditemukan: ' + campusValue);
+        campusSelect.value = campusValue;
+      }
+
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('modalKonsultasi')).show();
+    }
+
+    // --- 7. Modal Form Submit Handler ---
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const nama = document.getElementById('namaLengkap').value;
+      const wa = document.getElementById('nomorWhatsapp').value;
+      const campusSelect = document.getElementById('pilihanKampusModal');
+      const kampus = campusSelect.options[campusSelect.selectedIndex].textContent.trim();
+      const waktu = document.getElementById('pilihanWaktuModal').value;
+
+      const pesanWa = `Halo Admin Mitra Kampus, saya *${nama}* (${wa}) ingin mendaftar kuliah di *${kampus}* dengan rencana waktu kuliah *${waktu}*. Mohon panduan proses pendaftaran selanjutnya.`;
+      const urlWa = `https://wa.me/6281298761234?text=${encodeURIComponent(pesanWa)}`;
+
+      // Redirect directly to WhatsApp
+      window.open(urlWa, '_blank');
+
+      // Close modal
+      const modalEl = document.getElementById('modalKonsultasi');
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      if (modal) modal.hide();
+    }
+
+    const registrationRequest = new URLSearchParams(window.location.search).get('register');
+    if (registrationRequest === '1') {
+      openRegistrationForm();
+    } else if (registrationRequest) {
+      openRegistrationForm(registrationRequest);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kenali Mitra Kampus, pusat informasi kuliah karyawan dengan pilihan kampus mitra, jurusan, dan jadwal kuliah fleksibel.">
+  <title>Tentang MITRA KAMPUS | Pusat Informasi Kuliah Karyawan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      --navy: #172554;
+      --navy-dark: #0b1535;
+      --navy-light: #1e3a8a;
+      --yellow: #facc15;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --bs-primary: var(--navy);
+      --bs-primary-rgb: 23, 37, 84;
+      --bs-warning: var(--yellow);
+      --bs-warning-rgb: 250, 204, 21;
+      --bs-info: var(--orange);
+      --bs-info-rgb: 249, 115, 22;
+      --bs-link-color: var(--navy);
+      --bs-link-hover-color: var(--navy-light);
+    }
+
+    body {
+      min-height: 100vh;
+      color: #1e293b;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+    }
+
+    .text-navy { color: var(--navy) !important; }
+    .text-orange { color: var(--orange) !important; }
+    .bg-navy { background-color: var(--navy) !important; }
+
+    .btn-navy {
+      border: 1px solid var(--navy);
+      border-radius: 0.75rem;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .btn-navy:hover,
+    .btn-navy:focus {
+      border-color: var(--navy-light);
+      background: var(--navy-light);
+      color: #fff;
+    }
+
+    .navbar .nav-link {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .navbar .nav-link:hover,
+    .navbar .nav-link:focus,
+    .navbar .nav-link.active {
+      color: var(--orange) !important;
+    }
+
+    .about-hero {
+      background:
+        radial-gradient(circle at 90% 15%, rgba(249, 115, 22, 0.11), transparent 24rem),
+        linear-gradient(180deg, #fff 0%, #f8fafc 100%);
+    }
+
+    .value-card {
+      height: 100%;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 0.5rem 1.5rem rgba(23, 37, 84, 0.05);
+    }
+
+    .accent-icon {
+      display: inline-flex;
+      width: 3rem;
+      height: 3rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.9rem;
+      background: #fef3c7;
+      color: var(--navy);
+      font-size: 1.35rem;
+    }
+
+    section[id] { scroll-margin-top: 6rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-xl sticky-top border-bottom bg-white shadow-sm py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="./index.html#beranda">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-navy text-warning" style="width: 40px; height: 40px;">
+          <i class="bi bi-mortarboard-fill fs-5"></i>
+        </span>
+        <span>
+          <span class="d-block fs-5 fw-bold lh-1 text-navy">MITRA <span class="text-orange">KAMPUS</span></span>
+          <small class="d-block text-muted text-uppercase fw-semibold" style="font-size: .65rem;">Pusat Informasi Kuliah Karyawan</small>
+        </span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Buka navigasi">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav mx-auto mb-2 mb-xl-0">
+          <li class="nav-item"><a class="nav-link px-3" href="./index.html#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link active px-3" aria-current="page" href="./tentang.html">Tentang</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="./kampus.html">Kampus Mitra</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="./jurusan.html">Jurusan</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="./faq.html">FAQ</a></li>
+        </ul>
+        <a class="btn btn-navy btn-sm px-3 py-2" href="./index.html?register=1#modalKonsultasi">
+          <i class="bi bi-pencil-square me-1"></i> Form Admisi
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="about-hero py-5 border-bottom">
+      <div class="container py-lg-5">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="badge rounded-pill bg-warning text-dark px-3 py-2 mb-3">TENTANG MITRA KAMPUS</span>
+            <h1 class="display-4 fw-bold text-navy mb-4">Membantu Anda menemukan jalan untuk kuliah</h1>
+            <p class="lead text-secondary mb-4">
+              MITRA KAMPUS adalah pusat informasi yang membantu calon mahasiswa dan para pekerja mengenal pilihan kampus mitra, program studi, jadwal kuliah, serta informasi pendaftaran dalam satu tempat.
+            </p>
+            <p class="text-secondary mb-4">
+              Kami percaya pekerjaan dan pendidikan dapat berjalan beriringan. Karena itu, informasi kami disusun agar Anda lebih mudah membandingkan pilihan kuliah yang sesuai dengan kebutuhan, waktu, dan rencana masa depan.
+            </p>
+            <a class="btn btn-navy btn-lg" href="./kampus.html">
+              <i class="bi bi-buildings me-2"></i>Lihat Kampus Mitra
+            </a>
+          </div>
+          <div class="col-lg-5">
+            <div class="rounded-5 overflow-hidden shadow-lg border border-4 border-white">
+              <img
+                class="w-100"
+                style="aspect-ratio: 1.15 / 1; object-fit: cover;"
+                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85"
+                alt="Mahasiswa belajar bersama di kampus"
+                fetchpriority="high"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container py-lg-4">
+        <div class="text-center mx-auto mb-5" style="max-width: 46rem;">
+          <span class="small fw-bold text-orange text-uppercase">Komitmen kami</span>
+          <h2 class="display-6 fw-bold text-navy mt-2">Informasi yang membantu Anda memilih</h2>
+          <p class="text-secondary mb-0">Kami menyajikan panduan pendidikan dengan fokus pada kebutuhan mahasiswa yang juga memiliki pekerjaan dan tanggung jawab lain.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="value-card p-4">
+              <span class="accent-icon mb-3"><i class="bi bi-compass"></i></span>
+              <h3 class="h5 fw-bold text-navy">Pilihan lebih jelas</h3>
+              <p class="text-secondary mb-0">Kenali profil kampus mitra, pilihan program studi, jadwal kuliah, dan informasi biaya sebelum menentukan pilihan.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="value-card p-4">
+              <span class="accent-icon mb-3"><i class="bi bi-calendar2-check"></i></span>
+              <h3 class="h5 fw-bold text-navy">Ramah untuk pekerja</h3>
+              <p class="text-secondary mb-0">Temukan informasi pilihan jadwal malam, akhir pekan, dan pembelajaran blended sesuai informasi yang tersedia dari kampus mitra.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="value-card p-4">
+              <span class="accent-icon mb-3"><i class="bi bi-chat-dots"></i></span>
+              <h3 class="h5 fw-bold text-navy">Ada bantuan konsultasi</h3>
+              <p class="text-secondary mb-0">Hubungi konselor untuk bertanya tentang pilihan kampus dan langkah pendaftaran melalui WhatsApp.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-navy py-5 text-white">
+      <div class="container py-lg-3">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="small fw-bold text-warning text-uppercase">Mulai langkah Anda</span>
+            <h2 class="h1 fw-bold text-white mt-2 mb-2">Cari pilihan kuliah yang sesuai</h2>
+            <p class="mb-0 text-white-50">Jelajahi informasi kampus dan jurusan, lalu konsultasikan pilihan Anda dengan tim admisi.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-warning btn-lg fw-bold" href="./jurusan.html">
+              Lihat Jurusan <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4 border-top bg-light">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+      <span class="fw-bold text-navy">MITRA <span class="text-orange">KAMPUS</span></span>
+      <a class="small fw-semibold text-navy text-decoration-none" href="./index.html#beranda">Kembali ke Beranda</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
