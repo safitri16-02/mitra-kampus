@@ -64,6 +64,11 @@
     .navbar .nav-link.active {
       color: var(--orange) !important;
     }
+    .navbar { padding-block: .9rem !important; box-shadow: none !important; }
+    .brand-logo { display: block; width: 184px; height: auto; }
+    .navbar .nav-link { font-size: .94rem; transition: color .18s ease; }
+    .navbar .nav-link.active { color: var(--navy) !important; }
+    @media (max-width: 575.98px) { .brand-logo { width: 156px; } }
 
     .about-hero {
       background:
@@ -95,31 +100,30 @@
   </style>
 </head>
 <body>
-  <nav class="navbar navbar-expand-xl sticky-top border-bottom bg-white shadow-sm py-2">
+  <nav class="navbar navbar-expand-xl navbar-light sticky-top border-bottom bg-white shadow-sm py-2">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2" href="./index.html#beranda">
-        <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-navy text-warning" style="width: 40px; height: 40px;">
-          <i class="bi bi-mortarboard-fill fs-5"></i>
-        </span>
-        <span>
-          <span class="d-block fs-5 fw-bold lh-1 text-navy">MITRA <span class="text-orange">KAMPUS</span></span>
-          <small class="d-block text-muted text-uppercase fw-semibold" style="font-size: .65rem;">Pusat Informasi Kuliah Karyawan</small>
-        </span>
+        <img class="brand-logo" src="./logo.jpeg" alt="Mitra Kampus">
       </a>
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Buka navigasi">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarMain">
-        <ul class="navbar-nav mx-auto mb-2 mb-xl-0">
-          <li class="nav-item"><a class="nav-link px-3" href="./index.html#beranda">Beranda</a></li>
-          <li class="nav-item"><a class="nav-link active px-3" aria-current="page" href="./tentang.html">Tentang</a></li>
-          <li class="nav-item"><a class="nav-link px-3" href="./kampus.html">Kampus Mitra</a></li>
-          <li class="nav-item"><a class="nav-link px-3" href="./jurusan.html">Jurusan</a></li>
-          <li class="nav-item"><a class="nav-link px-3" href="./faq.html">FAQ</a></li>
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-bold">
+          <li class="nav-item"><a class="nav-link px-3 text-secondary" href="./index.html#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link active text-navy px-3" aria-current="page" href="./tentang.html">Tentang</a></li>
+          <li class="nav-item"><a class="nav-link px-3 text-secondary" href="./kampus.html">Kampus Mitra</a></li>
+          <li class="nav-item"><a class="nav-link px-3 text-secondary" href="./jurusan.html">Jurusan</a></li>
+          <li class="nav-item"><a class="nav-link px-3 text-secondary" href="./faq.html">FAQ</a></li>
         </ul>
-        <a class="btn btn-navy btn-sm px-3 py-2" href="./index.html?register=1#modalKonsultasi">
-          <i class="bi bi-pencil-square me-1"></i> Form Admisi
-        </a>
+        <div class="d-flex align-items-center gap-2">
+          <a href="https://wa.me/628211918484?text=Halo%20Admin%20Mitra%20Kampus,%20saya%20ingin%20konsultasi%20kuliah%20karyawan" target="_blank" rel="noreferrer" class="btn btn-outline-secondary btn-sm fw-bold px-3 py-2 rounded-3">
+            <i class="bi bi-whatsapp text-success me-1"></i> Tanya Konselor
+          </a>
+          <a href="./pendaftaran" class="btn btn-navy btn-sm px-3 py-2 rounded-3">
+            <i class="bi bi-pencil-square me-1"></i> Form Admisi
+          </a>
+        </div>
       </div>
     </div>
   </nav>

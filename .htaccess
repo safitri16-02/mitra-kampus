@@ -1,0 +1,32 @@
+RewriteEngine On
+
+RewriteRule \.php$ - [F,END]
+RewriteRule ^api/site-data$ public/site-data.php [END]
+RewriteRule ^uploads/kampus/(campus-[a-f0-9]{32}\.(?:jpg|png|webp))$ public/uploads/kampus/$1 [END]
+
+RewriteCond %{THE_REQUEST} \s/+[^?\s]*\.html(?:[?\s]) [NC]
+RewriteCond %{REQUEST_URI} ^(.+)\.html$
+RewriteRule ^(.+)\.html$ %1 [R=301,L,NE]
+
+RewriteCond %{REQUEST_URI} ^(.+)/$
+RewriteRule ^(auth|dashboard|logout|index|tentang|kampus|jurusan|faq|jadwal)/$ %1 [R=301,L,NE]
+
+RewriteRule ^auth$ auth.php [END]
+RewriteRule ^dashboard$ public/dashboard.php [END]
+RewriteRule ^dashboard/cmhs/dokumen$ public/admin-cmhs-document.php [END]
+RewriteRule ^dashboard/kampus$ public/dashboard-kampus-actions.php [END]
+RewriteRule ^logout$ public/logout.php [END]
+RewriteRule ^cmhs/login$ public/cmhs-login.php [END]
+RewriteRule ^cmhs/auth$ public/cmhs-auth-action.php [END]
+RewriteRule ^cmhs/password-change$ public/cmhs-password-change.php [END]
+RewriteRule ^cmhs/logout$ public/cmhs-logout.php [END]
+RewriteRule ^cmhs/dashboard$ public/pendaftaran.php [END]
+RewriteRule ^pendaftaran$ public/pendaftaran.php [END]
+RewriteRule ^pendaftaran/kirim$ public/pendaftaran-kirim.php [END]
+RewriteRule ^pembayaran/kirim$ public/pembayaran-kirim.php [END]
+RewriteRule ^private_uploads/ - [F,END]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [END]

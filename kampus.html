@@ -86,6 +86,14 @@
       color: var(--primary-navy);
       font-size: 1.6rem;
     }
+    .campus-list-logo-image {
+      width: 100%;
+      height: 100%;
+      padding: .35rem;
+      border-radius: inherit;
+      background: #fff;
+      object-fit: contain;
+    }
     .campus-list-card-header h2 { font-size: 1.2rem; line-height: 1.35; }
     .campus-list-card-body { padding: 1.75rem; }
     .campus-list-price { color: #ef4b43; font-size: 1.75rem; font-weight: 800; }
@@ -93,6 +101,50 @@
       border-radius: .9rem;
       padding: .9rem 1rem;
       font-size: 1.1rem;
+    }
+    .campus-major-fees-table {
+      min-width: 1040px;
+      font-size: .82rem;
+    }
+    .campus-major-fees-table thead th {
+      background: #f1f5f9;
+      color: var(--primary-navy);
+      vertical-align: middle;
+    }
+    .campus-major-fees-table tbody th {
+      min-width: 180px;
+      white-space: normal;
+      background: #fff;
+    }
+    .campus-major-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin: 0 0 1rem;
+      padding: 0;
+      list-style: none;
+    }
+    .campus-major-list li {
+      max-width: 100%;
+      padding: .45rem .7rem;
+      border: 1px solid #dbe4f0;
+      border-radius: 999px;
+      background: #f8fafc;
+      color: var(--primary-navy);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .campus-detail-modal .modal-header {
+      min-height: 11rem;
+      align-items: center;
+      border: 0;
+      border-radius: 0;
+      background: var(--primary-navy);
+      color: #fff;
+    }
+    .campus-detail-modal .btn-close {
+      filter: invert(1) grayscale(1);
+      opacity: .85;
     }
     .campus-pagination .page-link {
       color: var(--primary-navy);
@@ -104,32 +156,38 @@
       background: var(--primary-navy);
       border-color: var(--primary-navy);
     }
+    .navbar { padding-block: .9rem !important; box-shadow: none !important; }
+    .brand-logo { display: block; width: 184px; height: auto; }
+    .navbar .nav-link { font-size: .94rem; transition: color .18s ease; }
+    .navbar .nav-link.active { color: var(--primary-navy) !important; }
+    @media (max-width: 575.98px) { .brand-logo { width: 156px; } }
   </style>
 </head>
 <body>
   <nav class="navbar navbar-expand-xl navbar-light bg-white border-bottom sticky-top shadow-sm py-2">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2" href="./index.html#beranda">
-        <div class="bg-navy text-white rounded-3 d-flex align-items-center justify-content-center" style="width:40px;height:40px;">
-          <i class="bi bi-mortarboard-fill fs-5"></i>
-        </div>
-        <div>
-          <span class="d-block fw-black text-navy fs-5 lh-1" style="letter-spacing:-0.03em;">MITRA <span class="text-orange">KAMPUS</span></span>
-          <small class="text-muted fw-bold text-uppercase d-block" style="font-size: .65rem; letter-spacing: .05em;">Pusat Informasi Kuliah Karyawan</small>
-        </div>
+        <img class="brand-logo" src="./logo.jpeg" alt="Mitra Kampus">
       </a>
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigasi">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarMain">
-        <ul class="navbar-nav mx-auto mb-2 mb-xl-0">
-          <li class="nav-item"><a class="nav-link px-3" href="./index.html#beranda">Beranda</a></li>
-          <li class="nav-item"><a class="nav-link px-3" href="./tentang.html">Tentang</a></li>
-          <li class="nav-item"><a class="nav-link active px-3" href="./kampus.html">Kampus Mitra</a></li>
-          <li class="nav-item"><a class="nav-link px-3" href="./jurusan.html">Jurusan</a></li>
-          <li class="nav-item"><a class="nav-link px-3" href="./faq.html">FAQ</a></li>
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-bold">
+          <li class="nav-item"><a class="nav-link px-3 text-secondary" href="./index.html#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link px-3 text-secondary" href="./tentang.html">Tentang</a></li>
+          <li class="nav-item"><a class="nav-link active text-navy px-3" aria-current="page" href="./kampus.html">Kampus Mitra</a></li>
+          <li class="nav-item"><a class="nav-link px-3 text-secondary" href="./jurusan.html">Jurusan</a></li>
+          <li class="nav-item"><a class="nav-link px-3 text-secondary" href="./faq.html">FAQ</a></li>
         </ul>
-        <a class="btn btn-navy btn-sm px-3 py-2" href="./index.html?register=1#modalKonsultasi">Form Admisi</a>
+        <div class="d-flex align-items-center gap-2">
+          <a href="https://wa.me/628211918484?text=Halo%20Admin%20Mitra%20Kampus,%20saya%20ingin%20konsultasi%20kuliah%20karyawan" target="_blank" rel="noreferrer" class="btn btn-outline-secondary btn-sm fw-bold px-3 py-2 rounded-3">
+            <i class="bi bi-whatsapp text-success me-1"></i> Tanya Konselor
+          </a>
+          <a href="./pendaftaran" class="btn btn-navy btn-sm px-3 py-2 rounded-3">
+            <i class="bi bi-pencil-square me-1"></i> Form Admisi
+          </a>
+        </div>
       </div>
     </div>
   </nav>
@@ -195,76 +253,14 @@
 
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
       <p class="small text-secondary mb-0" id="campusResultsCount" aria-live="polite"></p>
-      <span class="small text-muted">Maksimal 12 kampus per halaman</span>
     </div>
+    <div id="siteDataError" class="alert alert-warning d-none" role="alert"></div>
 
-    <div class="row g-4" id="campusCardList">
-      <div class="col-md-6 col-xl-3 campus-list-item" data-degree="S1" data-fee="450000" data-name="STEBI AL Jabar Bandung" data-order="0" data-province="Jawa Barat" data-cities="Bandung" data-programs="perbankan-syariah|ekonomi-syariah|manajemen-bisnis-syariah" data-keywords="stebi al jabar bandung jawa barat ekonomi syariah perbankan syariah manajemen bisnis syariah">
-        <article class="campus-list-card h-100">
-          <div class="campus-list-card-header campus-list-card-header-navy">
-            <div class="campus-list-logo" aria-hidden="true"><i class="bi bi-bank2"></i></div>
-            <div>
-              <h2 class="mb-1">STEBI AL Jabar Bandung</h2>
-              <p class="mb-0"><i class="bi bi-geo-alt-fill me-1"></i>Bandung, Jawa Barat</p>
-            </div>
-          </div>
-          <div class="campus-list-card-body">
-            <p class="fw-bold mb-4">3 Prodi Tersedia</p>
-            <p class="text-secondary mb-2">Biaya kuliah dicicil mulai dari:</p>
-            <p class="mb-4"><span class="campus-list-price">Rp 450.000</span> <span class="fw-semibold">/bulan</span></p>
-            <button class="btn btn-navy campus-list-info w-100" type="button" data-campus-detail="stebi">Info Selanjutnya</button>
-          </div>
-        </article>
-      </div>
-
-      <div class="col-md-6 col-xl-3 campus-list-item" data-degree="S1" data-fee="480000" data-name="STIA Menara Siswa" data-order="1" data-province="Jawa Barat" data-cities="Bogor|Depok" data-programs="administrasi-publik|administrasi-niaga" data-keywords="stia menara siswa bogor depok jawa barat ilmu administrasi administrasi publik negara administrasi niaga bisnis">
-        <article class="campus-list-card h-100">
-          <div class="campus-list-card-header campus-list-card-header-sky">
-            <div class="campus-list-logo" aria-hidden="true"><i class="bi bi-building"></i></div>
-            <div>
-              <h2 class="mb-1">STIA Menara Siswa</h2>
-              <p class="mb-0"><i class="bi bi-geo-alt-fill me-1"></i>Bogor / Depok, Jawa Barat</p>
-            </div>
-          </div>
-          <div class="campus-list-card-body">
-            <p class="fw-bold mb-4">2 Prodi Tersedia</p>
-            <p class="text-secondary mb-2">Biaya kuliah dicicil mulai dari:</p>
-            <p class="mb-4"><span class="campus-list-price">Rp 480.000</span> <span class="fw-semibold">/bulan</span></p>
-            <button class="btn btn-navy campus-list-info w-100" type="button" data-campus-detail="stia">Info Selanjutnya</button>
-          </div>
-        </article>
-      </div>
-    </div>
+    <div class="row row-cols-1 row-cols-lg-2 g-4" id="campusCardList"></div>
     <nav class="mt-4" aria-label="Halaman daftar kampus">
       <ul class="pagination campus-pagination justify-content-center mb-0" id="campusPagination"></ul>
     </nav>
   </main>
-
-  <div class="modal fade" id="campusDetailModal" tabindex="-1" aria-labelledby="campusDetailTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content border-0 rounded-4 overflow-hidden">
-        <div class="modal-header bg-navy text-white">
-          <div>
-            <p class="small text-white-50 mb-1" id="campusDetailLocation"></p>
-            <h2 class="modal-title fs-4" id="campusDetailTitle"></h2>
-          </div>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
-        </div>
-        <div class="modal-body p-4">
-          <p class="text-secondary" id="campusDetailDescription"></p>
-          <h3 class="h6 fw-bold text-navy">Program studi dan jadwal</h3>
-          <ul class="list-group mb-4" id="campusDetailPrograms"></ul>
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 bg-light rounded-3">
-            <div>
-              <span class="d-block small text-secondary">Biaya kuliah mulai dari</span>
-              <strong class="campus-list-price" id="campusDetailFee"></strong>
-            </div>
-            <a class="btn btn-navy" id="campusDetailRegister" href="#">Daftar melalui formulir Mitra Kampus</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <section class="py-5 bg-light border-top">
     <div class="container">
@@ -305,10 +301,40 @@
     </div>
   </section>
 
+  <div class="modal fade campus-detail-modal" id="campusDetailModal" tabindex="-1" aria-labelledby="campusDetailModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 overflow-hidden">
+        <div class="modal-header p-4">
+          <div>
+            <p class="small text-white-50 mb-1">Detail kampus mitra</p>
+            <h2 class="h4 mb-0" id="campusDetailModalTitle"></h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-4" id="campusDetailModalBody"></div>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
+  <script type="module">
+    let databaseCampusRows = null;
+    try {
+      const apiUrl = new URL('./api/site-data', window.location.href);
+      apiUrl.searchParams.set('resource', 'kampus');
+      const response = await fetch(apiUrl, { headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error('Permintaan data gagal dengan status ' + response.status);
+      databaseCampusRows = await response.json();
+      if (!Array.isArray(databaseCampusRows)) throw new Error('Format data kampus tidak valid.');
+    } catch (error) {
+      console.error('Data kampus dari database gagal dimuat.', error);
+      const alert = document.getElementById('siteDataError');
+      alert.textContent = 'Data kampus dari database gagal dimuat.';
+      alert.classList.remove('d-none');
+    }
+
     const campusCardList = document.getElementById('campusCardList');
-    const campusCards = Array.from(campusCardList.querySelectorAll('.campus-list-item'));
+    let campusCards = Array.from(campusCardList.querySelectorAll('.campus-list-item'));
     const campusFilterForm = document.getElementById('campusFilterForm');
     const campusKeyword = document.getElementById('campusKeyword');
     const campusProvinceFilter = document.getElementById('campusProvinceFilter');
@@ -318,69 +344,289 @@
     const campusSort = document.getElementById('campusSort');
     const campusResultsCount = document.getElementById('campusResultsCount');
     const campusPagination = document.getElementById('campusPagination');
-    const campusDetailModal = document.getElementById('campusDetailModal');
-    const campusDetailLocation = document.getElementById('campusDetailLocation');
-    const campusDetailTitle = document.getElementById('campusDetailTitle');
-    const campusDetailDescription = document.getElementById('campusDetailDescription');
-    const campusDetailPrograms = document.getElementById('campusDetailPrograms');
-    const campusDetailFee = document.getElementById('campusDetailFee');
-    const campusDetailRegister = document.getElementById('campusDetailRegister');
-    const campusesPerPage = 12;
+    const campusesPerPage = 2;
     let currentCampusPage = 1;
     campusKeyword.value = new URLSearchParams(window.location.search).get('q') || '';
 
-    const campusDetails = {
-      stebi: {
-        name: 'STEBI AL Jabar Bandung',
-        location: 'Bandung, Jawa Barat',
-        description: 'Sekolah Tinggi Ekonomi dan Bisnis Islam (STEBI) AL Jabar Bandung menyelenggarakan perkuliahan bagi karyawan dan profesional dengan fokus ekonomi syariah dan teknologi perbankan.',
-        fee: 'Rp 450.000 /bulan',
-        registrationValue: 'stebi-al-jabar',
-        programs: [
-          { name: 'S1 Perbankan Syariah', schedule: 'Kelas malam / akhir pekan' },
-          { name: 'S1 Ekonomi Syariah', schedule: 'Online dan hybrid' },
-          { name: 'S1 Manajemen Bisnis Syariah', schedule: 'Fleksibel shift' }
-        ]
-      },
-      stia: {
-        name: 'STIA Menara Siswa',
-        location: 'Bogor / Depok, Jawa Barat',
-        description: 'Sekolah Tinggi Ilmu Administrasi (STIA) Menara Siswa menyediakan program di bidang administrasi publik dan administrasi bisnis.',
-        fee: 'Rp 480.000 /bulan',
-        registrationValue: 'stia-menara-siswa',
-        programs: [
-          { name: 'S1 Ilmu Administrasi Negara (Publik)', schedule: 'Malam dan akhir pekan' },
-          { name: 'S1 Ilmu Administrasi Niaga (Bisnis)', schedule: 'Akhir pekan / LMS 24 jam' }
-        ]
+    function getCampusLogoSource(logo) {
+      return typeof logo === 'string'
+        && /^uploads\/kampus\/campus-[a-f0-9]{32}\.(?:jpg|png|webp)$/.test(logo)
+        ? './' + logo
+        : '';
+    }
+
+    function formatCampusFeeValue(value) {
+      if (typeof value !== 'string' && typeof value !== 'number') {
+        return 'Belum tersedia';
       }
-    };
+      const trimmedValue = String(value).trim();
+      if (trimmedValue === '') {
+        return 'Belum tersedia';
+      }
 
-    campusCardList.querySelectorAll('[data-campus-detail]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        const detail = campusDetails[button.dataset.campusDetail];
-        if (!detail) throw new Error('Detail kampus tidak ditemukan: ' + button.dataset.campusDetail);
+      if (!/^(?:rp\.?\s*)?[\d.,\s]+$/i.test(trimmedValue)) {
+        return trimmedValue;
+      }
 
-        campusDetailTitle.textContent = detail.name;
-        campusDetailLocation.textContent = detail.location;
-        campusDetailDescription.textContent = detail.description;
-        campusDetailFee.textContent = detail.fee;
-        campusDetailRegister.href = './index.html?register=' + encodeURIComponent(detail.registrationValue) + '#modalKonsultasi';
-        campusDetailPrograms.innerHTML = '';
-        detail.programs.forEach(function (program) {
-          const item = document.createElement('li');
-          item.className = 'list-group-item';
-          const name = document.createElement('strong');
-          name.textContent = program.name;
-          const schedule = document.createElement('small');
-          schedule.className = 'd-block text-secondary';
-          schedule.textContent = 'Jadwal: ' + program.schedule;
-          item.append(name, schedule);
-          campusDetailPrograms.appendChild(item);
-        });
+      const numericText = trimmedValue.replace(/[^0-9]/g, '');
+      if (numericText !== '') {
+        const numericValue = Number(numericText);
+        if (Number.isFinite(numericValue)) {
+          return 'Rp ' + new Intl.NumberFormat('id-ID').format(numericValue);
+        }
+      }
 
-        bootstrap.Modal.getOrCreateInstance(campusDetailModal).show();
+      return trimmedValue;
+    }
+
+    function openCampusDetail(campus) {
+      const title = document.getElementById('campusDetailModalTitle');
+      const body = document.getElementById('campusDetailModalBody');
+      title.textContent = String(campus.nama || 'Detail kampus');
+      body.replaceChildren();
+
+      const location = document.createElement('p');
+      location.className = 'text-secondary mb-3';
+      const locationIcon = document.createElement('i');
+      locationIcon.className = 'bi bi-geo-alt-fill text-orange me-2';
+      locationIcon.setAttribute('aria-hidden', 'true');
+      location.appendChild(locationIcon);
+      location.appendChild(document.createTextNode(String(campus.lokasi || 'Lokasi belum tersedia')));
+      body.appendChild(location);
+
+      const description = document.createElement('p');
+      description.className = 'text-secondary mb-4';
+      description.textContent = campus.deskripsi || 'Informasi kampus belum tersedia.';
+      body.appendChild(description);
+
+      const feesHeading = document.createElement('h3');
+      feesHeading.className = 'h5 fw-bold text-navy mb-3';
+      feesHeading.textContent = 'Rincian biaya per jurusan';
+      body.appendChild(feesHeading);
+
+      const majors = Array.isArray(campus.jurusan)
+        ? campus.jurusan.filter(function (major) {
+          return major && typeof major === 'object';
+        })
+        : [];
+      if (majors.length === 0) {
+        const noFees = document.createElement('p');
+        noFees.className = 'small text-secondary';
+        noFees.textContent = 'Belum ada jurusan yang terdaftar untuk kampus ini.';
+        body.appendChild(noFees);
+      } else {
+        body.appendChild(createCampusMajorFeesTable(campus, majors));
+      }
+
+      const registerLink = document.createElement('a');
+      registerLink.className = 'btn btn-navy w-100 mt-2';
+      registerLink.href = './pendaftaran?kampus=' + encodeURIComponent(String(campus.id));
+      registerLink.textContent = 'Daftar Melalui Kampus Mitra';
+      body.appendChild(registerLink);
+
+      const modalElement = document.getElementById('campusDetailModal');
+      bootstrap.Modal.getOrCreateInstance(modalElement).show();
+    }
+
+    function createCampusMajorFeesTable(campus, majors) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'table-responsive mb-3';
+      const table = document.createElement('table');
+      table.className = 'table table-sm table-bordered table-hover align-middle mb-0 campus-major-fees-table';
+      table.setAttribute('aria-label', 'Rincian biaya per jurusan');
+      const thead = document.createElement('thead');
+      const headerRow = document.createElement('tr');
+      [
+        'Jurusan',
+        'Jalur penerimaan',
+        'Biaya pendaftaran',
+        'Biaya awal',
+        'Biaya per bulan',
+        'Biaya per semester'
+      ].forEach(function (label) {
+        const header = document.createElement('th');
+        header.scope = 'col';
+        header.className = 'text-nowrap';
+        header.textContent = label;
+        headerRow.appendChild(header);
       });
-    });
+      thead.appendChild(headerRow);
+      const tbody = document.createElement('tbody');
+      const admissionPath = String(campus.jalur || '').toLowerCase();
+      const pathLabel = admissionPath === 'beasiswa'
+        ? 'Beasiswa'
+        : admissionPath === 'reguler'
+          ? 'Reguler'
+          : 'Belum tersedia';
+      majors.forEach(function (major) {
+        const row = document.createElement('tr');
+        const majorName = document.createElement('th');
+        majorName.scope = 'row';
+        majorName.className = 'fw-bold';
+        if (major.id) {
+          const majorLink = document.createElement('a');
+          majorLink.className = 'text-navy text-decoration-none';
+          majorLink.href = './jurusan?id=' + encodeURIComponent(major.id);
+          majorLink.textContent = formatCampusFeeValue(major.nama);
+          majorName.appendChild(majorLink);
+        } else {
+          majorName.textContent = formatCampusFeeValue(major.nama);
+        }
+        row.appendChild(majorName);
+        const feeValues = [
+          pathLabel,
+          formatCampusFeeValue(major.biaya_pendaftaran),
+          formatCampusFeeValue(major.biaya_awal),
+          formatCampusFeeValue(major.biaya),
+          formatCampusFeeValue(major.biaya_per_semester)
+        ];
+        feeValues.forEach(function (value) {
+          const cell = document.createElement('td');
+          cell.className = 'text-nowrap';
+          cell.textContent = value;
+          row.appendChild(cell);
+        });
+        tbody.appendChild(row);
+      });
+      table.append(thead, tbody);
+      wrapper.appendChild(table);
+      return wrapper;
+    }
+
+    if (databaseCampusRows !== null) {
+      const availablePrograms = new Set();
+
+      campusCardList.replaceChildren();
+      databaseCampusRows.forEach(function (campus, index) {
+        const name = String(campus.nama || '');
+        const location = String(campus.lokasi || '');
+        const locationParts = location.split(',');
+        const province = locationParts.length > 1 ? locationParts.pop().trim() : 'Belum ditentukan';
+        const cities = locationParts.join(',').split(/[|/]/).map(function (city) {
+          return city.trim();
+        }).filter(Boolean);
+        const linkedMajors = Array.isArray(campus.jurusan)
+          ? campus.jurusan.filter(function (major) {
+            return major && typeof major === 'object';
+          })
+          : [];
+        const linkedPrograms = linkedMajors.map(function (major) {
+          return String(major.nama || '');
+        }).filter(function (major) { return major !== ''; });
+        linkedPrograms.forEach(function (program) { availablePrograms.add(program); });
+        const card = document.createElement('div');
+        card.className = 'col campus-list-item';
+        card.dataset.degree = 'S1';
+        const monthlyFees = linkedMajors.map(function (major) {
+          return Number(String(major.biaya || '').replace(/[^\d]/g, ''));
+        }).filter(function (fee) { return fee > 0; });
+        const registrationFees = linkedMajors.map(function (major) {
+          return Number(String(major.biaya_pendaftaran || '').replace(/[^\d]/g, ''));
+        }).filter(function (fee) { return fee > 0; });
+        card.dataset.fee = String(monthlyFees.length ? Math.min.apply(null, monthlyFees) : 0);
+        card.dataset.name = name;
+        card.dataset.order = String(index);
+        card.dataset.province = province;
+        card.dataset.cities = cities.join('|');
+        card.dataset.programs = linkedPrograms.join('|');
+        card.dataset.keywords = [name, location, campus.deskripsi || '', card.dataset.programs].join(' ');
+
+        const article = document.createElement('article');
+        article.className = 'campus-list-card h-100';
+        const header = document.createElement('div');
+        header.className = 'campus-list-card-header ' + (index % 2 === 0 ? 'campus-list-card-header-navy' : 'campus-list-card-header-sky');
+        const logo = document.createElement('div');
+        logo.className = 'campus-list-logo';
+        logo.setAttribute('aria-hidden', 'true');
+        const logoSource = getCampusLogoSource(campus.logo);
+        if (logoSource) {
+          const image = document.createElement('img');
+          image.className = 'campus-list-logo-image';
+          image.src = logoSource;
+          image.alt = '';
+          logo.appendChild(image);
+        } else {
+          const icon = document.createElement('i');
+          icon.className = index % 2 === 0 ? 'bi bi-bank2' : 'bi bi-building';
+          logo.appendChild(icon);
+        }
+        const headerContent = document.createElement('div');
+        const title = document.createElement('h2');
+        title.className = 'mb-1';
+        title.textContent = name;
+        const locationText = document.createElement('p');
+        locationText.className = 'mb-0';
+        locationText.textContent = location;
+        headerContent.append(title, locationText);
+        header.append(logo, headerContent);
+
+        const body = document.createElement('div');
+        body.className = 'campus-list-card-body';
+        const description = document.createElement('p');
+        description.className = 'text-secondary mb-3';
+        description.textContent = campus.deskripsi || 'Informasi kampus belum tersedia.';
+        body.appendChild(description);
+        const majorHeading = document.createElement('p');
+        majorHeading.className = 'small fw-bold text-navy mb-2';
+        majorHeading.textContent = 'Jurusan tersedia';
+        body.appendChild(majorHeading);
+        if (linkedMajors.length > 0) {
+          const majorList = document.createElement('ul');
+          majorList.className = 'campus-major-list';
+          linkedMajors.forEach(function (major) {
+            const majorItem = document.createElement('li');
+            majorItem.textContent = formatCampusFeeValue(major.nama);
+            majorList.appendChild(majorItem);
+          });
+          body.appendChild(majorList);
+        } else {
+          const noMajors = document.createElement('p');
+          noMajors.className = 'small text-secondary';
+          noMajors.textContent = 'Belum ada jurusan yang terdaftar.';
+          body.appendChild(noMajors);
+        }
+        const registrationInfo = document.createElement('div');
+        registrationInfo.className = 'campus-list-info bg-light border mb-3';
+        const registrationLabel = document.createElement('span');
+        registrationLabel.className = 'd-block small text-secondary fw-semibold';
+        registrationLabel.textContent = 'Biaya Pendaftaran';
+        const registrationValue = document.createElement('strong');
+        registrationValue.className = 'text-navy';
+        registrationValue.textContent = registrationFees.length
+          ? 'Biaya Pendaftaran: ' + formatCampusFeeValue(String(Math.min.apply(null, registrationFees)))
+          : 'Belum tersedia';
+        registrationInfo.append(registrationLabel, registrationValue);
+        body.appendChild(registrationInfo);
+        const detailButton = document.createElement('button');
+        detailButton.type = 'button';
+        detailButton.className = 'btn btn-navy w-100 mb-3';
+        detailButton.textContent = 'Lihat Selengkapnya';
+        detailButton.addEventListener('click', function () {
+          openCampusDetail(campus);
+        });
+        body.appendChild(detailButton);
+        article.append(header, body);
+        card.appendChild(article);
+        campusCardList.appendChild(card);
+      });
+
+      campusCards = Array.from(campusCardList.querySelectorAll('.campus-list-item'));
+      campusProgramFilter.replaceChildren(new Option('Semua Program Studi', 'all'));
+      Array.from(availablePrograms).sort(function (a, b) {
+        return a.localeCompare(b, 'id');
+      }).forEach(function (program) {
+        campusProgramFilter.add(new Option(program, program));
+      });
+      const selectedProvince = campusProvinceFilter.value;
+      const provinces = Array.from(new Set(campusCards.map(function (card) {
+        return card.dataset.province;
+      }).filter(Boolean))).sort();
+      campusProvinceFilter.replaceChildren(new Option('Semua Provinsi', 'all'));
+      provinces.forEach(function (province) {
+        campusProvinceFilter.add(new Option(province, province));
+      });
+      campusProvinceFilter.value = provinces.indexOf(selectedProvince) !== -1 ? selectedProvince : 'all';
+    }
 
     function updateCampusCities() {
       const selectedProvince = campusProvinceFilter.value;
