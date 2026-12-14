@@ -142,7 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="row g-0">
       <section class="col-md-5 login-aside" aria-label="Informasi MITRA KAMPUS">
         <div>
-          <a href="./index.html" class="d-inline-flex align-items-center gap-3 text-white text-decoration-none">
+          <a href="./" class="d-inline-flex align-items-center gap-3 text-white text-decoration-none">
             <span class="brand-mark"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></span>
             <span class="fw-bold">MITRA KAMPUS</span>
           </a>
@@ -152,7 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <h1 class="h2 text-white fw-bold mb-3">Kelola informasi kampus mitra.</h1>
           <p class="mb-0 text-white-50">Masuk untuk membuka dashboard administrasi MITRA KAMPUS.</p>
         </div>
-        <a href="./index.html" class="text-white-50 text-decoration-none small">
+        <a href="./" class="text-white-50 text-decoration-none small">
           <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Kembali ke situs
         </a>
       </section>

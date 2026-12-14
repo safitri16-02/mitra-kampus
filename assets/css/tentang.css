@@ -1,0 +1,87 @@
+    :root {
+      --navy: #172554;
+      --navy-dark: #0b1535;
+      --navy-light: #1e3a8a;
+      --yellow: #facc15;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --bs-primary: var(--navy);
+      --bs-primary-rgb: 23, 37, 84;
+      --bs-warning: var(--yellow);
+      --bs-warning-rgb: 250, 204, 21;
+      --bs-info: var(--orange);
+      --bs-info-rgb: 249, 115, 22;
+      --bs-link-color: var(--navy);
+      --bs-link-hover-color: var(--navy-light);
+    }
+
+    body {
+      min-height: 100vh;
+      color: #1e293b;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+    }
+
+    .text-navy { color: var(--navy) !important; }
+    .text-orange { color: var(--orange) !important; }
+    .bg-navy { background-color: var(--navy) !important; }
+
+    .btn-navy {
+      border: 1px solid var(--navy);
+      border-radius: 0.75rem;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .btn-navy:hover,
+    .btn-navy:focus {
+      border-color: var(--navy-light);
+      background: var(--navy-light);
+      color: #fff;
+    }
+
+    .navbar .nav-link {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .navbar .nav-link:hover,
+    .navbar .nav-link:focus,
+    .navbar .nav-link.active {
+      color: var(--orange) !important;
+    }
+    .navbar { padding-block: .9rem !important; box-shadow: none !important; }
+    .brand-logo { display: block; width: 184px; height: auto; }
+    .navbar .nav-link { font-size: .94rem; transition: color .18s ease; }
+    .navbar .nav-link.active { color: var(--navy) !important; }
+    @media (max-width: 575.98px) { .brand-logo { width: 156px; } }
+
+    .about-hero {
+      background:
+        radial-gradient(circle at 90% 15%, rgba(249, 115, 22, 0.11), transparent 24rem),
+        linear-gradient(180deg, #fff 0%, #f8fafc 100%);
+    }
+
+    .value-card {
+      height: 100%;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 0.5rem 1.5rem rgba(23, 37, 84, 0.05);
+    }
+
+    .accent-icon {
+      display: inline-flex;
+      width: 3rem;
+      height: 3rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.9rem;
+      background: #fef3c7;
+      color: var(--navy);
+      font-size: 1.35rem;
+    }
+
+    section[id] { scroll-margin-top: 6rem; }
+  

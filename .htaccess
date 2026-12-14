@@ -1,6 +1,11 @@
 RewriteEngine On
+DirectoryIndex index.php
 
 RewriteRule \.php$ - [F,END]
+RewriteRule ^$ index.php [END]
+RewriteRule ^index$ index.php [END]
+RewriteRule ^(tentang|kampus|jurusan|faq|jadwal)$ $1.php [END]
+RewriteRule ^jurusan-detail$ jurusan-detail.php [END]
 RewriteRule ^api/site-data$ public/site-data.php [END]
 RewriteRule ^uploads/kampus/(campus-[a-f0-9]{32}\.(?:jpg|png|webp))$ public/uploads/kampus/$1 [END]
 
@@ -25,8 +30,3 @@ RewriteRule ^pendaftaran$ public/pendaftaran.php [END]
 RewriteRule ^pendaftaran/kirim$ public/pendaftaran-kirim.php [END]
 RewriteRule ^pembayaran/kirim$ public/pembayaran-kirim.php [END]
 RewriteRule ^private_uploads/ - [F,END]
-
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^(.+)$ $1.html [END]

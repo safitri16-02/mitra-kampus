@@ -1,0 +1,30 @@
+    :root {
+      --primary-navy: #172554;
+      --primary-navy-light: #1e3a8a;
+      --accent-yellow: #facc15;
+      --accent-orange: #f97316;
+      --bg-soft: #f8fafc;
+      --text-main: #1e293b;
+    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text-main); background: #fff; }
+    h1,h2,h3,h4,h5,h6 { font-weight: 800; letter-spacing: -0.02em; }
+    .text-navy { color: var(--primary-navy) !important; }
+    .bg-navy { background-color: var(--primary-navy) !important; }
+    .text-orange { color: var(--accent-orange) !important; }
+    .btn-navy {
+      background-color: var(--primary-navy); color: #fff; border: 1px solid var(--primary-navy);
+      padding: 0.7rem 1.3rem; border-radius: 0.75rem; font-weight: 700;
+    }
+    .btn-navy:hover { background-color: var(--primary-navy-light); color: #fff; }
+    .nav-link { color: var(--primary-navy); font-weight: 700; }
+    .nav-link:hover { color: var(--accent-orange)!important; }
+    .accordion-button:not(.collapsed) {
+      background-color: rgba(23,37,84,.05); color: var(--primary-navy); box-shadow: none;
+    }
+    .accordion-button:focus { box-shadow: none; }
+    .navbar { padding-block: .9rem !important; box-shadow: none !important; }
+    .brand-logo { display: block; width: 184px; height: auto; }
+    .navbar .nav-link { font-size: .94rem; transition: color .18s ease; }
+    .navbar .nav-link.active { color: var(--primary-navy) !important; }
+    @media (max-width: 575.98px) { .brand-logo { width: 156px; } }
+  
